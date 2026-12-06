@@ -10,7 +10,7 @@
     <link rel="icon" href="ID.jpg" />
     <meta
       name="description"
-      content="Portfolio of Shan Sai Pedrozo, BS Information Technology Major in Cybersecurity student from Ateneo de Davao University."
+      content="Portfolio of Shan Sai Pedrozo, BS Information Technology student from Ateneo de Davao University, with interests in cybersecurity, networking, and web development."
     />
     <link rel="preconnect" href="https://cdn.getblueshift.com" crossorigin />
     <link rel="preconnect" href="https://media.licdn.com" crossorigin />
@@ -739,7 +739,7 @@
       }
       .skills-grid {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 14px;
       }
       .skill-card {
@@ -1868,18 +1868,49 @@
       .theme-icon {
         display: inline-grid;
         place-items: center;
-        width: 18px;
-        height: 18px;
-        font-size: 21px;
-        line-height: 1;
-        transition: transform 0.25s ease;
+        width: 20px;
+        height: 20px;
+        transition:
+          transform 0.25s ease,
+          filter 0.25s ease;
         transform-origin: center;
       }
-      .theme-toggle:hover .theme-icon {
-        transform: translateY(-1px) rotate(18deg) scale(1.12);
+      .theme-icon svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+        transition:
+          opacity 0.2s ease,
+          transform 0.35s cubic-bezier(0.2, 0.75, 0.25, 1);
       }
-      .theme-icon::before {
-        content: "\263E";
+      .theme-icon .sun-icon,
+      html[data-theme="dark"] .theme-icon .moon-icon {
+        display: none;
+      }
+      html[data-theme="dark"] .theme-icon .sun-icon {
+        display: block;
+        animation: themeIconIn 0.35s ease both;
+      }
+      html:not([data-theme="dark"]) .theme-icon .moon-icon {
+        display: block;
+        animation: themeIconIn 0.35s ease both;
+      }
+      .theme-toggle:hover .theme-icon {
+        transform: translateY(-1px) rotate(8deg) scale(1.08);
+        filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.16));
+      }
+      .theme-toggle:active .theme-icon {
+        transform: scale(0.92);
+      }
+      @keyframes themeIconIn {
+        from {
+          opacity: 0;
+          transform: rotate(-20deg) scale(0.72);
+        }
+        to {
+          opacity: 1;
+          transform: rotate(0) scale(1);
+        }
       }
       html[data-theme="dark"] {
         --bg: #0d1117;
@@ -1897,12 +1928,26 @@
         --button-hover-border: #cbd5e1;
         --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
       }
-      html[data-theme="dark"] .theme-icon::before {
-        content: "\2600";
+      html[data-theme="dark"] .theme-toggle {
+        background: #f3f4f6;
+        color: #0d1117;
+        border-color: #dfe5ec;
+        box-shadow:
+          inset 0 0 0 1px rgba(13, 17, 23, 0.05),
+          0 8px 24px rgba(0, 0, 0, 0.18);
+      }
+      html[data-theme="dark"] .theme-toggle:hover,
+      html[data-theme="dark"] .theme-toggle:active,
+      html[data-theme="dark"] .theme-toggle:focus-visible {
+        background: #cbd5e1;
+        color: #0d1117;
+        border-color: #cbd5e1;
       }
       @media (prefers-reduced-motion: reduce) {
-        .theme-icon {
+        .theme-icon,
+        .theme-icon svg {
           transition: none;
+          animation: none;
         }
       }
       html[data-theme="dark"] body::before {
@@ -1921,6 +1966,25 @@
       html[data-theme="dark"] .nav-links {
         background: rgba(20, 26, 34, 0.98);
         border-color: rgba(243, 244, 246, 0.12);
+      }
+      html[data-theme="dark"] .nav-toggle {
+        background: #141a22;
+        color: #f3f4f6;
+        border-color: #3a4655;
+      }
+      html[data-theme="dark"] .nav-toggle:hover,
+      html[data-theme="dark"] .nav-toggle:active,
+      html[data-theme="dark"] .nav-toggle:focus-visible,
+      html[data-theme="dark"] .nav-toggle.active {
+        background: #2b3440;
+        color: #ffffff;
+        border-color: #566171;
+      }
+      html[data-theme="dark"] .nav-links a:hover,
+      html[data-theme="dark"] .nav-links a:active,
+      html[data-theme="dark"] .nav-links a:focus-visible {
+        color: #f3f4f6;
+        background: #2b3440;
       }
       @media (min-width: 1081px) {
         html[data-theme="dark"] .nav-links {
@@ -2009,7 +2073,16 @@
         <a class="brand" href="#top" aria-label="Go to top"
           ><span>Shan Sai Pedrozo</span> </a
         ><button class="theme-toggle" id="themeToggle" type="button" aria-label="Enable dark mode">
-          <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Dark</span>
+          <span class="theme-icon" aria-hidden="true">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20.1 15.2A8.5 8.5 0 0 1 8.8 3.9a8.5 8.5 0 1 0 11.3 11.3Z" fill="currentColor"/>
+              <path d="M17.5 3.5v3M16 5h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="4" fill="currentColor"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span><span class="theme-label">Dark</span>
         </button
         ><button
           class="nav-toggle"
@@ -2033,10 +2106,9 @@
         <div class="hero-left reveal">
           <h1>Hello, I’m <span class="gradient-text">Shan Sai!</span></h1>
           <p class="hero-lead">
-            A Bachelor of Science in Information Technology student majoring in
-            Cybersecurity from Ateneo de Davao University. I build secure,
-            useful, and user-centered digital solutions through web development,
-            networking, and ethical technology.
+            A BS Information Technology student at Ateneo de Davao University,
+            with focused interests in cybersecurity, networking, and web
+            development.
           </p>
           <div class="hero-actions">
             <a class="btn primary" href="#projects">View Projects</a>
@@ -2084,7 +2156,7 @@
           <div class="profile-card">
             <div>
               <div class="avatar">SS</div>
-              <h2>Cybersecurity-focused IT Student</h2>
+              <h2>IT Student</h2>
               <p>Davao City, Philippines</p>
             </div>
           </div>
@@ -2109,8 +2181,8 @@
             <div class="section-label">Featured Work</div>
             <h2>Selected projects I’ve worked on.</h2>
             <p>
-              Academic and development projects focused on usability, secure
-              technology, systems thinking, and practical problem-solving.
+              Academic projects demonstrating cybersecurity, networking, and
+              web development skills.
             </p>
           </div>
         </div>
@@ -2179,7 +2251,7 @@
                 access.
               </p>
               <div class="tags">
-                <span class="tag">SIA</span> <span class="tag">POS</span>
+                <span class="tag">System Integration & Architecture</span> <span class="tag">POS</span>
                 <span class="tag">Inventory</span> <span class="tag">RBAC</span>
               </div>
             </div></a
@@ -2206,7 +2278,7 @@
               </div>
               <h3>Mini AdDU Student Information System</h3>
               <p>
-                A front-end student information system for viewing grades and
+                A web-based student information system for viewing grades and
                 encoding academic records through structured forms.
               </p>
               <div class="tags">
@@ -2259,10 +2331,10 @@
         <div class="section-head reveal">
           <div class="section-title">
             <div class="section-label">About Me</div>
-            <h2>A focused learner in cybersecurity and technology.</h2>
+            <h2>Learning across three core areas.</h2>
             <p>
-              I enjoy building practical digital solutions that combine
-              usability, security, and thoughtful design.
+              Cybersecurity, networking, and web development guide my learning
+              and project work.
             </p>
           </div>
         </div>
@@ -2276,10 +2348,10 @@
             />
           </div>
           <article class="about-card dark">
-            <h3>Technology with purpose, security, and responsibility.</h3>
+            <h3>Focused on secure, connected, and usable technology.</h3>
             <p>
-              I aim to grow as a technology professional who values discipline,
-              integrity, lifelong learning, and service.
+              I aim to grow through disciplined learning and practical work in
+              cybersecurity, networking, and web development.
             </p>
             <div class="info-list">
               <div class="info-item">
@@ -2287,7 +2359,7 @@
               </div>
               <div class="info-item">
                 <span>Focus</span>
-                <strong>Cybersecurity, Networking, and Development</strong>
+                <strong>Cybersecurity, Networking, and Web Development</strong>
               </div>
               <div class="info-item">
                 <span>Formation</span>
@@ -2313,36 +2385,24 @@
             <div class="skill-number">01</div>
             <h3>Cybersecurity</h3>
             <p>
-              Build a solid foundation in digital security, including threat
-              awareness, ethical practices, data privacy, and the fundamentals
-              of penetration testing to protect systems and information.
+              Developing skills in threat analysis, data privacy, incident
+              response, and secure system practices.
             </p>
           </article>
           <article class="skill-card">
             <div class="skill-number">02</div>
             <h3>Networking</h3>
             <p>
-              Learn how networks are designed, configured, and maintained,
-              covering IP addressing, troubleshooting, connectivity,
-              documentation, and secure networking principles.
+              Building practical knowledge of network configuration, IP
+              addressing, troubleshooting, connectivity, and documentation.
             </p>
           </article>
           <article class="skill-card">
             <div class="skill-number">03</div>
             <h3>Web Development</h3>
             <p>
-              Create modern, responsive websites using HTML, CSS, and
-              JavaScript, and related technologies with a focus on layouts,
-              forms, version control with GitHub, and user-friendly interfaces.
-            </p>
-          </article>
-          <article class="skill-card">
-            <div class="skill-number">04</div>
-            <h3>Front-End Development</h3>
-            <p>
-              Develop interactive, scalable user interfaces with React,
-              emphasizing reusable components, responsive design, performance,
-              and accessibility best practices.
+              Building responsive websites with HTML, CSS, JavaScript, and
+              React, with emphasis on accessibility and performance.
             </p>
           </article>
         </div>
@@ -2810,8 +2870,7 @@
             <div>
               <h3>Ateneo de Davao University</h3>
               <p>
-                Bachelor of Science in Information Technology Major in
-                Cybersecurity
+                Bachelor of Science in Information Technology 
               </p>
               <p>
                 <strong>1x President's List</strong> |
@@ -2844,16 +2903,59 @@
         </div>
         <div class="reveal" style="margin-bottom: 18px">
           <h3 style="margin: 8px 0 6px">
-            Upcoming certificates & recognitions
-          </h3>
-          <p style="margin: 0; color: var(--muted)">
-            • AWS Certification Pathway<br />• CompTIA Security+
-            Certificate<br />• Harvard University (edX) — Professional
-            Certificate Program
-          </p>
+         
         </div>
         <div class="cert-grid reveal">
           <a
+            class="cert-card"
+            href="https://drive.google.com/file/d/1VjKkw6BhzSAlyv2yVxnrRV4dZROOaOF6/view"
+            target="_blank"
+            rel="noopener"
+            ><div>
+              <div
+                class="cert-logos"
+                style="
+                  display: flex;
+                  gap: 0;
+                  align-items: center;
+                  justify-content: center;
+                  margin-bottom: 10px;
+                "
+              >
+                <img
+                  src="https://community-test-123.kadakareer.com/uploads/default/original/1X/a7ab203f6257833a2fdf0a76c2c8fa8c27f4f3de.png"
+                  alt="Kadakareer Badge"
+                  style="
+                    width: 72px;
+                    height: auto;
+                    object-fit: contain;
+                    margin: 0;
+                  "
+                  loading="lazy"
+                  decoding="async"
+                />
+                <img
+                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSofkMYMzTuqr9UiZsUns42ryCGwK8TdQm8rg&s"
+                  alt="Packetworx Badge"
+                  style="
+                    width: 72px;
+                    height: auto;
+                    object-fit: contain;
+                    margin: 0;
+                  "
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <h3>
+                KadaKareer x Packetworx course on Practical Applications of
+                IoT and LoRaWAN
+              </h3>
+              <p>Practical applications of IoT and LoRaWAN technologies.</p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
+            </div>
+            <span class="cert-source">View Certificate →</span> </a
+          ><a
             class="cert-card"
             href="https://drive.google.com/file/d/1o9nsRSPhrUjeJ4mqPeH-95XAhK4hZoWL/view"
             target="_blank"
@@ -2902,6 +3004,7 @@
                 LoRa and LoRaWAN technology, wireless communication protocols,
                 and IoT deployment strategies.
               </p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
             </div>
             <span class="cert-source">View Certificate →</span> </a
           ><a
@@ -2954,6 +3057,7 @@
                 IoT devices, how they communicate, and overview of IoT
                 communication protocols and frameworks.
               </p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
             </div>
             <span class="cert-source">View Certificate →</span> </a
           ><a
@@ -2970,6 +3074,7 @@
               />
               <h3>AWS AI & ML Practitioner Challenge Course</h3>
               <p>AWS AI & ML Scholarship learning challenge.</p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
             </div>
             <span class="cert-source">View Badge →</span> </a
           ><a
@@ -2986,6 +3091,7 @@
               />
               <h3>AWS AI & ML Analyze Data using AI with PartyRock</h3>
               <p>AWS AI & ML Scholarship project badge.</p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
             </div>
             <span class="cert-source">View Badge →</span> </a
           ><a
@@ -3002,6 +3108,7 @@
               />
               <h3>AWS AI & ML Build Your First AI Productivity App</h3>
               <p>AWS AI & ML Scholarship project badge.</p>
+              <p style="margin-top: 10px">Issued Apr 2026</p>
             </div>
             <span class="cert-source">View Badge →</span> </a
           ><a
@@ -3020,6 +3127,7 @@
               <p>
                 Cybersecurity operations and incident response fundamentals.
               </p>
+              <p style="margin-top: 10px">Issued Dec 2025</p>
             </div>
             <span class="cert-source">View Credential →</span> </a
           ><a
@@ -3038,6 +3146,7 @@
               <p>
                 Threats, safeguards, network defense, and security practices.
               </p>
+              <p style="margin-top: 10px">Issued May 2024</p>
             </div>
             <span class="cert-source">View Credential →</span> </a
           ><a
@@ -3056,6 +3165,7 @@
               <p>
                 Online safety, cyber threats, and basic protection concepts.
               </p>
+              <p style="margin-top: 10px">Issued Feb 2024</p>
             </div>
             <span class="cert-source">View Credential →</span></a
           >
@@ -3229,11 +3339,10 @@
       <section id="contact" class="container contact-section">
         <div class="contact-card reveal">
           <div>
-            <h2>Let’s build something useful and secure!</h2>
+            <h2>Let’s connect and collaborate.</h2>
             <p>
-              Open to learning, collaboration, and opportunities in
-              cybersecurity, web development, front-end development, and
-              networking.
+              Open to learning and opportunities in cybersecurity, networking,
+              and web development.
             </p>
             <div class="contact-actions">
               <a class="btn primary" href="mailto:shnspdz@gmail.com"
