@@ -546,7 +546,6 @@
       .project-card:hover {
         transform: translateY(-6px);
         box-shadow: var(--shadow);
-        border-color: #cfcfcf;
       }
       .project-card.featured {
         background: var(--ink);
@@ -780,22 +779,110 @@
         text-align: center;
       }
       .techstack {
-        margin-top: 14px;
-        padding: 14px;
+        margin-top: 24px;
+        padding: 18px;
         border: 1px solid var(--line);
         border-radius: var(--radius);
+        overflow: hidden;
         background: var(--card);
       }
       .techstack h3 {
+        display: flex;
+        align-items: center;
         margin: 0 0 12px;
-        font-size: 22px;
+        font-size: clamp(24px, 3vw, 32px);
         line-height: 1.05;
         letter-spacing: -0.04em;
+      }
+      .techstack h3::after {
+        content: "TOOLS / FRAMEWORKS / PLATFORMS";
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        opacity: 0.7;
       }
       .techstack-groups {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+      }
+      .techstack-groups.is-marquee {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .techstack-summary {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-top: 22px;
+      }
+      .techstack-summary::before {
+        grid-column: 1 / -1;
+        color: var(--muted);
+        content: "STACK BY CATEGORY";
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+      }
+      .techstack-summary-group {
+        min-width: 0;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(145deg, var(--card), var(--soft));
+      }
+      .techstack-summary-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .techstack-summary-head h4 {
+        margin: 0;
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0.08em;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+      .techstack-summary-count {
+        flex: 0 0 auto;
+        display: grid;
+        place-items: center;
+        min-width: 30px;
+        min-height: 24px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: var(--white);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .techstack-summary-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .techstack-summary-list li {
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.2;
+        overflow-wrap: break-word;
+        padding: 6px 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--card);
       }
       .tech-group {
         padding: 12px;
@@ -830,6 +917,76 @@
         grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
         gap: 8px;
       }
+      .tech-marquee-lane {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+      }
+      .tech-marquee-lane::before,
+      .tech-marquee-lane::after {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        z-index: 2;
+        width: clamp(28px, 7vw, 100px);
+        content: "";
+        pointer-events: none;
+      }
+      .tech-marquee-lane::before {
+        left: 0;
+        background: linear-gradient(90deg, var(--card), transparent);
+      }
+      .tech-marquee-lane::after {
+        right: 0;
+        background: linear-gradient(270deg, var(--card), transparent);
+      }
+      .tech-marquee-track {
+        display: flex;
+        position: relative;
+        width: max-content;
+        z-index: 1;
+        animation: techstack-scroll 24s linear infinite;
+        will-change: transform;
+      }
+      .tech-marquee-lane:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .tech-marquee-track.reverse {
+        animation-direction: reverse;
+      }
+      .tech-marquee-sequence {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: clamp(28px, 5vw, 72px);
+        width: max-content;
+        padding-right: clamp(28px, 5vw, 72px);
+      }
+      @keyframes techstack-scroll {
+        to {
+          transform: translateX(calc(0px - var(--techstack-distance)));
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .tech-marquee-track {
+          animation: none;
+          flex-wrap: wrap;
+          width: 100%;
+        }
+        .tech-marquee-lane {
+          overflow: visible;
+        }
+        .tech-marquee-sequence:not([aria-hidden="true"]) {
+          flex-wrap: wrap;
+          width: 100%;
+          padding-right: 0;
+        }
+        .tech-marquee-sequence[aria-hidden="true"] {
+          display: none;
+        }
+      }
       .tech-item {
         display: flex;
         flex-direction: column;
@@ -843,11 +1000,6 @@
         background: linear-gradient(180deg, #fff, rgba(250, 250, 250, 0.92));
         text-align: center;
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.03);
-        transition: 0.2s ease;
-      }
-      .tech-item:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.06);
       }
       .tech-icon {
         width: 34px;
@@ -860,6 +1012,13 @@
         overflow: hidden;
         font-size: 20px;
         line-height: 1;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease;
+      }
+      .tech-icon:hover {
+        transform: scale(1.1);
+        border-color: var(--button-hover-border);
       }
       .tech-icon img {
         width: 20px;
@@ -966,6 +1125,73 @@
         font-size: 10px;
         font-weight: 800;
         line-height: 1.2;
+      }
+      .techstack-groups.is-marquee .tech-item {
+        display: inline-flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        gap: 12px;
+        width: max-content;
+        min-height: 90px;
+        padding: 8px 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .techstack-groups.is-marquee .tech-item > span:last-child {
+        color: var(--muted);
+        font-size: clamp(24px, 4vw, 58px);
+        font-style: italic;
+        font-weight: 900;
+        letter-spacing: -0.055em;
+        line-height: 1;
+        opacity: 0.5;
+        white-space: nowrap;
+        -webkit-text-stroke: 0.8px var(--muted);
+      }
+      .techstack-groups.is-marquee
+        .tech-item:nth-child(5n + 2)
+        > span:last-child {
+        color: var(--ink);
+        font-style: normal;
+        opacity: 0.9;
+        -webkit-text-stroke: 0;
+      }
+      @supports (-webkit-text-stroke: 1px var(--muted)) {
+        .techstack-groups.is-marquee .tech-item > span:last-child {
+          color: transparent;
+        }
+        .techstack-groups.is-marquee
+          .tech-item:nth-child(5n + 2)
+          > span:last-child {
+          color: var(--ink);
+        }
+      }
+      .techstack-groups.is-marquee .tech-icon {
+        width: clamp(34px, 4vw, 48px);
+        height: clamp(34px, 4vw, 48px);
+        border-color: transparent;
+        background: transparent;
+      }
+      .techstack-groups.is-marquee .tech-icon:hover {
+        border-color: var(--button-hover-border);
+        background: var(--card);
+        filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.16));
+        transform: scale(1.12);
+      }
+      .techstack-groups.is-marquee .tech-icon img {
+        width: 30px;
+        height: 30px;
+      }
+      .techstack-groups.is-marquee .tech-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+      @media (max-width: 620px) {
+        .techstack h3::after {
+          display: none;
+        }
       }
       .timeline {
         display: grid;
@@ -1134,6 +1360,7 @@
         max-width: 260px;
         aspect-ratio: 4/3;
         border-radius: 12px;
+        border: 1px solid transparent;
         overflow: hidden;
         background: var(--soft);
         will-change: contents;
@@ -1827,7 +2054,7 @@
         margin-left: auto;
         align-items: center;
         justify-content: center;
-        gap: 7px;
+        gap: 0;
         min-height: 44px;
         padding: 9px 13px;
         border: 1px solid var(--button-border);
@@ -2001,9 +2228,6 @@
         -webkit-background-clip: text;
         background-clip: text;
       }
-      html[data-theme="dark"] .project-card:hover {
-        border-color: #566171;
-      }
       html[data-theme="dark"] .project-preview {
         border-color: rgba(243, 244, 246, 0.12);
       }
@@ -2062,6 +2286,33 @@
           margin-right: 4px;
         }
       }
+      .profile-card,
+      .timeline-item,
+      .gallery-item,
+      .footer-panel {
+        transition: border-color 0.2s ease;
+      }
+      .profile-card:hover,
+      .project-card:hover,
+      .skill-card:hover,
+      .timeline-item:hover,
+      .cert-card:hover,
+      .gallery-item:hover,
+      .footer-panel:hover {
+        border-color: var(--button-hover-border);
+      }
+      html[data-theme="dark"] .profile-card:hover,
+      html[data-theme="dark"] .project-card:hover,
+      html[data-theme="dark"] .skill-card:hover,
+      html[data-theme="dark"] .timeline-item:hover,
+      html[data-theme="dark"] .cert-card:hover,
+      html[data-theme="dark"] .gallery-item:hover,
+      html[data-theme="dark"] .footer-panel:hover {
+        border-color: var(--button-hover-border);
+      }
+      html[data-theme="dark"] .tech-icon:hover {
+        border-color: var(--button-hover-border);
+      }
     </style>
   </head>
   <body>
@@ -2082,7 +2333,7 @@
               <circle cx="12" cy="12" r="4" fill="currentColor"/>
               <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
             </svg>
-          </span><span class="theme-label">Dark</span>
+          </span>
         </button
         ><button
           class="nav-toggle"
@@ -2696,6 +2947,16 @@
                       /></svg></span
                   ><span>Docker</span>
                 </div>
+                <div class="tech-item">
+                  <span class="tech-icon"
+                    ><img
+                      src="https://api.iconify.design/logos/aws.svg"
+                      alt="AWS"
+                      loading="lazy"
+                      decoding="async"
+                  /></span>
+                  <span>AWS</span>
+                </div>
               </div>
             </div>
             <div class="tech-group">
@@ -2726,6 +2987,26 @@
                         d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"
                       /></svg></span
                   ><span>GitHub</span>
+                </div>
+                <div class="tech-item">
+                  <span class="tech-icon"
+                    ><img
+                      src="https://api.iconify.design/logos/openai.svg"
+                      alt="OpenAI"
+                      loading="lazy"
+                      decoding="async"
+                  /></span>
+                  <span>ChatGPT</span>
+                </div>
+                <div class="tech-item">
+                  <span class="tech-icon"
+                    ><img
+                      src="https://api.iconify.design/logos/claude.svg"
+                      alt="Anthropic"
+                      loading="lazy"
+                      decoding="async"
+                  /></span>
+                  <span>Claude Code</span>
                 </div>
                 <div class="tech-item">
                   <span class="tech-icon"
@@ -3586,7 +3867,6 @@
     <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
     <script>
       const themeToggle = document.getElementById("themeToggle"),
-        themeLabel = themeToggle && themeToggle.querySelector(".theme-label"),
         savedTheme = localStorage.getItem("portfolio-theme");
       function applyTheme(theme) {
         const isDark = theme === "dark";
@@ -3596,7 +3876,6 @@
             "aria-label",
             isDark ? "Enable light mode" : "Enable dark mode",
           );
-        themeLabel && (themeLabel.textContent = isDark ? "Light" : "Dark");
       }
       applyTheme(savedTheme === "dark" ? "dark" : "light");
       themeToggle &&
@@ -3606,6 +3885,132 @@
           localStorage.setItem("portfolio-theme", nextTheme);
           applyTheme(nextTheme);
         });
+      const techStackContainer = document.querySelector(".techstack-groups"),
+        techGroups = Array.from(
+          document.querySelectorAll(".techstack-groups > .tech-group"),
+        ),
+        reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)"),
+        techMarqueeLanes = [];
+      if (techStackContainer && techGroups.length) {
+        const summary = document.createElement("div");
+        summary.className = "techstack-summary";
+        summary.setAttribute("role", "region");
+        summary.setAttribute("aria-label", "Tech stack summary");
+
+        techGroups.forEach((group) => {
+          const heading = group.querySelector("h4"),
+            category = document.createElement("section"),
+            header = document.createElement("div"),
+            title = document.createElement("h4"),
+            count = document.createElement("span"),
+            list = document.createElement("ul"),
+            items = Array.from(group.querySelectorAll(".tech-item")),
+            names = items
+              .map((item) => {
+                const label = item.querySelector("span:last-child");
+                return label ? label.textContent.trim() : "";
+              })
+              .filter(Boolean);
+
+          category.className = "techstack-summary-group";
+          header.className = "techstack-summary-head";
+          title.textContent = heading ? heading.textContent.trim() : "Other";
+          count.className = "techstack-summary-count";
+          count.textContent = String(names.length).padStart(2, "0");
+          list.className = "techstack-summary-list";
+
+          names.forEach((name) => {
+            const item = document.createElement("li");
+            item.textContent = name;
+            list.appendChild(item);
+          });
+
+          header.append(title, count);
+          category.append(header, list);
+          summary.appendChild(category);
+        });
+
+        for (let groupIndex = 0; groupIndex < techGroups.length; groupIndex += 2) {
+          const pairedGroups = techGroups.slice(groupIndex, groupIndex + 2),
+            labels = pairedGroups.map((group) => {
+              const heading = group.querySelector("h4");
+              return heading ? heading.textContent.trim() : "";
+            }),
+            lane = document.createElement("div"),
+            track = document.createElement("div"),
+            sequence = document.createElement("div");
+
+          lane.className = "tech-marquee-lane";
+          lane.setAttribute("role", "list");
+          lane.setAttribute(
+            "aria-label",
+            `${labels.filter(Boolean).join(" and ")} technologies`,
+          );
+          track.className = "tech-marquee-track";
+          sequence.className = "tech-marquee-sequence";
+
+          pairedGroups.forEach((group) => {
+            group.querySelectorAll(".tech-item").forEach((item) => {
+              const icon = item.querySelector(".tech-icon");
+              if (icon) icon.style.color = getComputedStyle(icon).color;
+              item.setAttribute("role", "listitem");
+              sequence.appendChild(item);
+            });
+          });
+
+          if (techMarqueeLanes.length % 2 === 1) {
+            track.classList.add("reverse");
+          }
+          track.appendChild(sequence);
+          lane.appendChild(track);
+          techStackContainer.appendChild(lane);
+          techMarqueeLanes.push({ lane, track, sequence });
+        }
+
+        techGroups.forEach((group) => group.remove());
+        techStackContainer.classList.add("is-marquee");
+        techStackContainer.setAttribute("aria-hidden", "true");
+        techStackContainer.parentNode.insertBefore(
+          summary,
+          techStackContainer.nextSibling,
+        );
+      }
+      function updateTechStackMarquees() {
+        techMarqueeLanes.forEach(({ lane, track, sequence }) => {
+          track
+            .querySelectorAll('.tech-marquee-sequence[aria-hidden="true"]')
+            .forEach((clone) => clone.remove());
+
+          const distance = sequence.getBoundingClientRect().width;
+          if (distance <= 0) return;
+
+          track.style.setProperty("--techstack-distance", `${distance}px`);
+          track.style.animationDuration = `${Math.max(
+            18,
+            Math.min(36, distance / 55),
+          )}s`;
+
+          if (reducedMotion.matches) return;
+
+          const copyCount = Math.ceil(lane.clientWidth / distance) + 1;
+          for (let copyIndex = 1; copyIndex < copyCount; copyIndex++) {
+            const clone = sequence.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            track.appendChild(clone);
+          }
+        });
+      }
+      updateTechStackMarquees();
+      let techStackResizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(techStackResizeTimer);
+        techStackResizeTimer = setTimeout(updateTechStackMarquees, 120);
+      });
+      if (reducedMotion.addEventListener) {
+        reducedMotion.addEventListener("change", updateTechStackMarquees);
+      } else {
+        reducedMotion.addListener(updateTechStackMarquees);
+      }
       const progressBar = document.getElementById("progressBar"),
         backTop = document.getElementById("backTop"),
         navLinks = document.querySelectorAll(".nav-links a"),
